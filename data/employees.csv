@@ -1,0 +1,11 @@
+﻿employee_id,employee_name,department,employment_status,termination_date
+EMP001,James Miller,Finance,Active,
+EMP002,Sarah Wilson,IT,Active,
+EMP003,Michael Brown,Operations,Terminated,2026-11-15
+EMP004,Emily Davis,Human Resources,Active,
+EMP005,Daniel Taylor,Finance,Terminated,2026-11-20
+EMP006,Olivia Anderson,IT,Active,
+EMP007,William Thomas,Operations,Terminated,2026-12-01
+EMP008,Sophia Moore,Finance,Active,
+EMP009,Benjamin Jackson,IT,Terminated,2026-12-05
+EMP010,Isabella White,Human Resources,Active,

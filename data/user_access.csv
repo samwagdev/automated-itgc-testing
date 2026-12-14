@@ -1,0 +1,11 @@
+﻿account_id,employee_id,username,system,access_level,account_status
+ACC001,EMP001,jmiller,ERP,Standard,Active
+ACC002,EMP002,swilson,Active Directory,Administrator,Active
+ACC003,EMP003,mbrown,ERP,Standard,Active
+ACC004,EMP004,edavis,HRIS,Standard,Active
+ACC005,EMP005,dtaylor,ERP,Standard,Disabled
+ACC006,EMP006,oanderson,Active Directory,Administrator,Active
+ACC007,EMP007,wthomas,ERP,Standard,Active
+ACC008,EMP008,smoore,ERP,Standard,Active
+ACC009,EMP009,bjackson,Active Directory,Administrator,Active
+ACC010,EMP010,iwhite,HRIS,Standard,Active

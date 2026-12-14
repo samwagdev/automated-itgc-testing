@@ -1,0 +1,4 @@
+employee_id,employee_name,department,termination_date,account_id,username,system,access_level,account_status,control_result,exception_reason,risk_level
+EMP003,Michael Brown,Operations,2026-11-15,ACC003,mbrown,ERP,Standard,Active,Exception,Terminated employee retains active system access,Medium
+EMP007,William Thomas,Operations,2026-12-01,ACC007,wthomas,ERP,Standard,Active,Exception,Terminated employee retains active system access,Medium
+EMP009,Benjamin Jackson,IT,2026-12-05,ACC009,bjackson,Active Directory,Administrator,Active,Exception,Terminated employee retains active system access,High
