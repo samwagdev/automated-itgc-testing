@@ -1,0 +1,3 @@
+﻿approval_id,account_id,approver,approval_date,approval_status
+APR001,ACC002,IT Security Manager,2026-06-15,Approved
+APR002,ACC006,IT Security Manager,2026-08-20,Pending

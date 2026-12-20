@@ -1,9 +1,9 @@
-
 # Automated ITGC Testing Tool
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Version](https://img.shields.io/badge/Prototype-v0.2-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
-![Tests](https://img.shields.io/badge/Tests-7%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-17%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Overview
@@ -14,25 +14,46 @@ The project focuses on structured evidence analysis, automated control testing, 
 
 Future development will explore AI-assisted audit analysis.
 
-## Current Release: Prototype v0.1
+## Current Release: Prototype v0.2
 
-The first functional prototype implements terminated user access testing using synthetic employee and system access records.
+The current prototype implements two automated ITGC testing modules using synthetic employee, system access, and approval records.
 
-### Current Capabilities
+### Module 1: Terminated User Access Testing
+
+- Identifies terminated employees with active system accounts.
+- Distinguishes between standard and administrator access.
+- Assigns preliminary risk classifications.
+- Generates a structured CSV exception report.
+
+### Module 2: Privileged Access Testing
+
+- Identifies active administrator accounts.
+- Reconciles privileged accounts with employee records.
+- Cross-references accounts against documented access approvals.
+- Identifies missing, pending, or invalid approval evidence.
+- Flags missing approver information and invalid approval dates.
+- Assigns preliminary risk classifications.
+- Generates a structured CSV exception report.
+
+## Current Capabilities
 
 - Automated CSV evidence ingestion
 - Employee and system account reconciliation
 - Terminated user access testing
+- Privileged access authorization testing
 - Potential control exception identification
 - Preliminary risk classification
 - Unmatched employee record validation
 - Duplicate employee record validation
+- Duplicate approval record validation
 - Automated CSV exception reporting
 - Automated software testing
 
 ## Demonstration Results
 
-Results from the initial synthetic dataset:
+All results are based on synthetic audit evidence.
+
+### Terminated User Access Testing
 
 | Metric | Result |
 |---|---:|
@@ -43,21 +64,42 @@ Results from the initial synthetic dataset:
 | Potential exceptions identified | 3 |
 | High-risk exceptions | 1 |
 | Medium-risk exceptions | 2 |
-| Automated software tests passed | 7/7 |
 
-Risk classifications are preliminary prototype rules and do not represent formal audit conclusions.
+### Privileged Access Testing
+
+| Metric | Result |
+|---|---:|
+| Employee records processed | 10 |
+| System accounts reviewed | 10 |
+| Approval records processed | 2 |
+| Active privileged accounts | 3 |
+| Accounts passed | 1 |
+| Potential exceptions identified | 2 |
+| High-risk exceptions | 2 |
+
+### Automated Software Testing
+
+| Test Suite | Result |
+|---|---:|
+| Terminated User Testing | 7/7 |
+| Privileged Access Testing | 10/10 |
+| Total Tests Passed | 17/17 |
+| Test Pass Rate | 100% |
+
+Risk classifications are preliminary prototype rules and do not represent formal audit conclusions. Exceptions identified across different modules may relate to the same system account.
 
 ## Features
 
 | Feature | Status |
 |---|---|
 | Terminated User Testing | Prototype implemented |
+| Privileged Access Testing | Prototype implemented |
 | CSV Evidence Ingestion | Implemented |
 | Basic Evidence Validation | Implemented |
 | Exception Reporting | CSV prototype implemented |
-| Automated Software Testing | 7 tests passing |
-| User Access Testing | Planned |
-| Privileged Access Testing | Planned |
+| Automated Software Testing | 17 tests passing |
+| User Provisioning Testing | Planned |
+| Periodic Access Review Testing | Planned |
 | Segregation of Duties | Planned |
 | Advanced Evidence Validation | Planned |
 | Interactive Dashboard | Planned |
@@ -80,20 +122,24 @@ Risk classifications are preliminary prototype rules and do not represent formal
 
 ```text
 automated-itgc-testing/
-├── data/
-│   ├── employees.csv
-│   └── user_access.csv
-├── reports/
-│   └── terminated_user_exceptions.csv
-├── src/
-│   └── terminated_user_testing.py
-├── tests/
-│   └── test_terminated_users.py
-├── requirements.txt
-├── requirements-dev.txt
-├── .gitignore
-├── LICENSE
-└── README.md
+|-- data/
+|   |-- employees.csv
+|   |-- user_access.csv
+|   `-- access_approvals.csv
+|-- reports/
+|   |-- terminated_user_exceptions.csv
+|   `-- privileged_access_exceptions.csv
+|-- src/
+|   |-- terminated_user_testing.py
+|   `-- privileged_access_testing.py
+|-- tests/
+|   |-- test_terminated_users.py
+|   `-- test_privileged_access.py
+|-- requirements.txt
+|-- requirements-dev.txt
+|-- .gitignore
+|-- LICENSE
+`-- README.md
 ```
 
 ## Getting Started
@@ -117,17 +163,27 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-### Run the Testing Engine
+### Run Terminated User Access Testing
 
 ```powershell
 .\.venv\Scripts\python.exe src\terminated_user_testing.py
 ```
 
-The generated exception report is saved to:
+Generated report:
 
 `reports/terminated_user_exceptions.csv`
 
-### Run Automated Tests
+### Run Privileged Access Testing
+
+```powershell
+.\.venv\Scripts\python.exe src\privileged_access_testing.py
+```
+
+Generated report:
+
+`reports/privileged_access_exceptions.csv`
+
+### Run All Automated Tests
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests -v
@@ -140,8 +196,9 @@ The generated exception report is saved to:
 - [x] Initial project structure
 - [x] Synthetic audit dataset generation
 - [x] Terminated user testing prototype
+- [x] Privileged access testing prototype
 - [x] CSV exception report generation
-- [x] Initial automated test suite
+- [x] Automated test suites for both modules
 - [x] Dependency documentation
 - [ ] Additional control testing modules
 - [ ] Advanced evidence validation
@@ -153,7 +210,17 @@ The generated exception report is saved to:
 
 ## Development Log
 
-### December 14, 2026 — Prototype v0.1
+### December 20, 2026 - Prototype v0.2
+
+- Created a synthetic access approval dataset.
+- Implemented privileged access authorization testing.
+- Identified two deliberately introduced privileged access exceptions.
+- Added approval evidence validation.
+- Generated a dedicated privileged access exception report.
+- Developed 10 additional automated software tests.
+- Successfully passed all 17 automated tests across both modules.
+
+### December 14, 2026 - Prototype v0.1
 
 - Established the Python development environment.
 - Created synthetic employee and system access datasets.
@@ -163,6 +230,15 @@ The generated exception report is saved to:
 - Generated a structured CSV exception report.
 - Developed and passed seven automated software tests.
 - Documented application and development dependencies.
+
+## Current Limitations
+
+- Testing is limited to structured synthetic CSV evidence.
+- Privileged access testing currently focuses on active administrator accounts.
+- Approval timing and approver authority are not yet validated.
+- Each account is expected to have at most one approval record.
+- Risk classifications are based on preliminary rules.
+- The current prototype does not use artificial intelligence.
 
 ## Security and Data Privacy
 
