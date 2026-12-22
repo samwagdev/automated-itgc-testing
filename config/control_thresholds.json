@@ -1,0 +1,7 @@
+{
+    "terminated_user_access": {
+        "max_notification_delay_days": 1,
+        "max_access_removal_delay_days": 1,
+        "max_total_exposure_days": 2
+    }
+}

@@ -1,0 +1,5 @@
+account_id,username,system,evidence_source,snapshot_date
+ACC002,swilson,Active Directory,Simulated Directory Export,2026-12-14
+ACC006,oanderson,Active Directory,Simulated Directory Export,2026-12-14
+ACC009,bjackson,Active Directory,Simulated Directory Export,2026-12-14
+ACC011,svc_backup,Active Directory,Simulated Directory Export,2026-12-14

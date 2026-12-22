@@ -1,0 +1,2 @@
+account_id,original_username,system,reference_username,evidence_source,snapshot_date,reconciliation_result,as_of_date
+ACC011,,Active Directory,svc_backup,Simulated Directory Export,2026-12-14,Missing from original privileged listing,2026-12-14
